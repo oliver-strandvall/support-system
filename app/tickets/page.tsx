@@ -76,12 +76,12 @@ export default async function TicketsPage() {
             return {error: "Missing description"};
         }
 
-        if(!Number.isInteger(userId)) {
-            return {error: "Missing or invalid user"};
+        if(!userId) {
+            return {error: "Missing user"};
         }
 
-        if(!Number.isInteger(categoryId)) {
-            return {error: "Missing or invalid category"};
+        if(!categoryId) {
+            return {error: "Missing category"};
         }
 
         console.log(`Inserting ${title}, ${description}, ${userId} and ${categoryId} to database`);

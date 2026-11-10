@@ -119,8 +119,12 @@ export default function TicketForm({
                     </Field>
                 </FieldGroup>
                 <DialogFooter>
-                    {state.error && <p role="alert">{state.error}</p>}
-                    <Button type="submit" disabled={pending} className="w-full cursor-pointer max-w-25">{pending ? "Creating..." : "Create"}</Button>
+                {state.error && (
+                    <Card className="h-8 w-full pt-1.5 pl-2 align-middle">
+                        {<p role="alert" className="mb-5">{state.error}</p>}
+                    </Card>
+                )}
+                <Button type="submit" disabled={pending} className="w-full cursor-pointer max-w-25">{pending ? "Creating..." : "Create"}</Button>
                 </DialogFooter>
             </form>
         </DialogContent>

@@ -122,19 +122,21 @@ export default async function TicketsPage() {
                                 </div>
                             )}
                         </div>
-                        <p>Ticket Details:</p>
-                        <div className="flex flex-col gap-2 bg-gray-950 p-2 mt-1 rounded-lg">
-                            <p>{ticket.user.name}</p>
-                            <p>
-                                {new Intl.DateTimeFormat("en-FI", {
-                                    dateStyle: "long",
-                                    timeStyle: "short",
-                                    timeZone: "Europe/Helsinki",
-                                }).format(ticket.createdAt)}
-                            </p>
-                            <p>{ticketCategory(ticket)}</p>
-                        </div>
-                    </CardHeader>
+                        </CardHeader>
+                        <CardContent>
+                            <p>Ticket Details:</p>
+                            <div className="flex flex-col gap-2 bg-gray-950 p-2 mt-1 rounded-lg">
+                                <p>{ticket.user.name}</p>
+                                <p>
+                                    {new Intl.DateTimeFormat("en-FI", {
+                                        dateStyle: "long",
+                                        timeStyle: "short",
+                                        timeZone: "Europe/Helsinki",
+                                    }).format(ticket.createdAt)}
+                                </p>
+                                <p>{ticketCategory(ticket)}</p>
+                            </div>
+                        </CardContent>
                     <CardDescription className="ml-4">
                         <p>{ticket.description}</p>
                     </CardDescription>

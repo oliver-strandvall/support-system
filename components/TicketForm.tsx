@@ -126,7 +126,7 @@ export default function TicketForm({
                 )}
                 <Button type="submit" disabled={pending} className="w-full cursor-pointer max-w-25">{pending ? "Creating..." : "Create"}</Button>
                 </DialogFooter>
-            </form>
+                </form>
         </DialogContent>
         </Dialog>
     </div>

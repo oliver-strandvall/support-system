@@ -3,6 +3,7 @@ import { eq } from "drizzle-orm";
 import { categories, tickets, users } from "@/db/schema";
 import { Button } from "@/components/ui/button"
 import TicketForm from "@/components/TicketForm";
+import { TicketStatusSelect } from "@/components/TicketStatusSelect";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 
@@ -14,7 +15,21 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { error } from "console";
+
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+
+import { Field, FieldGroup } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { revalidatePath } from "next/cache";
 
 type TicketPageProps = {
   params: Promise<{ id: string }>;
@@ -42,6 +57,26 @@ export default async function TicketPage({ params }: TicketPageProps) {
 
     const allUsers = await db.select().from(users);
     const allCategories = await db.select().from(categories);
+
+    async function updateTicketStatus(formData: FormData) {
+      "use server";
+
+      const status = formData.get("status");
+      if (
+        status !== "open" &&
+        status !== "in-progress" &&
+        status !== "resolved"
+      ) {
+        return;
+      }
+
+      await db
+        .update(tickets)
+        .set({ status })
+        .where(eq(tickets.id, ticketId));
+
+      revalidatePath(`/tickets/${ticketId}`);
+    }
 
     return(
       <div className="flex flex-col flex-1 items-center mb-5">
@@ -95,6 +130,20 @@ export default async function TicketPage({ params }: TicketPageProps) {
                   <p>{`Email: ${ticket.user.email}`}</p>
               </div>
             </CardContent>
+        </Card>
+        <Card className="mx-auto w-full max-w-sm mt-5">
+          <CardContent className="w-full flex justify-between">
+            <Field>
+              <Label>Ticket Status:</Label>
+              <form action={updateTicketStatus}>
+                <TicketStatusSelect status={ticket.status} />
+                <div className="flex justify-between mt-4">
+                  <div></div>
+                  <Button type="submit" variant="default" className="w-full cursor-pointer max-w-25">Update</Button>
+                </div>
+              </form>
+          </Field>
+          </CardContent>
         </Card>
       </div>
     )

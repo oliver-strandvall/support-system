@@ -85,7 +85,11 @@ export default function TicketForm({
                         <Label htmlFor="userId">Username</Label>
                         <Select name="userId">
                             <SelectTrigger className="w-full">
-                                <SelectValue />
+                                <SelectValue>
+                                    {(value) =>
+                                        allUsers.find((user) => String(user.id) === String(value))?.name ?? ""
+                                    }
+                                </SelectValue>
                             </SelectTrigger>
                             <SelectContent>
                                 <SelectGroup>
@@ -103,7 +107,11 @@ export default function TicketForm({
                         <Label htmlFor="categoryId">Category</Label>
                         <Select name="categoryId">
                             <SelectTrigger className="w-full">
-                                <SelectValue />
+                                <SelectValue>
+                                    {(value) =>
+                                        allCategories.find((category) => String(category.id) === String(value))?.name ?? ""
+                                    }
+                                </SelectValue>
                             </SelectTrigger>
                             <SelectContent>
                                 <SelectGroup>

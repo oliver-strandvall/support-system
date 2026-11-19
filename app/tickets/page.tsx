@@ -103,48 +103,45 @@ export default async function TicketsPage() {
             </div>
             {allTickets.map((ticket) => (
                 <Card key={ticket.id} className="mx-auto w-full max-w-sm mt-5">
-                    <CardHeader>
-                        <div className="flex flex-wrap justify-between">
-                            <h1 className="font-bold">{ticket.title}</h1>
-                            {ticket.status === "open" && (
-                                <div className="bg-green-950 p-2 rounded-xl">
-                                    <p>Open</p>
-                                </div>
-                            )}
-                            {ticket.status === "in-progress" && (
-                                <div className="bg-blue-950 p-2 rounded-xl">
-                                    <p>In Progress</p>
-                                </div>
-                            )}
-                            {ticket.status === "resolved" && (
-                                <div className="bg-gray-950 p-2 rounded-xl">
-                                    <p>Resolved</p>
-                                </div>
-                            )}
-                        </div>
-                        </CardHeader>
+                    <Link href={`/tickets/${ticket.id}`}>
+                        <CardHeader>
+                            <div className="flex flex-wrap justify-between">
+                                <h1 className="font-bold">{ticket.title}</h1>
+                                {ticket.status === "open" && (
+                                    <div className="bg-green-950 p-2 rounded-xl">
+                                        <p>Open</p>
+                                    </div>
+                                )}
+                                {ticket.status === "in-progress" && (
+                                    <div className="bg-blue-950 p-2 rounded-xl">
+                                        <p>In Progress</p>
+                                    </div>
+                                )}
+                                {ticket.status === "resolved" && (
+                                    <div className="bg-gray-950 p-2 rounded-xl">
+                                        <p>Resolved</p>
+                                    </div>
+                                )}
+                            </div>
+                            </CardHeader>
+                        <CardDescription className="ml-4 mt-2 mb-4">
+                            <p>{ticket.description}</p>
+                        </CardDescription>
                         <CardContent>
-                            <p>Ticket Details:</p>
-                            <div className="flex flex-col gap-2 bg-gray-950 p-2 mt-1 rounded-lg">
-                                <p>{ticket.user.name}</p>
-                                <p>
-                                    {new Intl.DateTimeFormat("en-FI", {
+                            <Label className="font-bold">Details:</Label>
+                            <hr className="mt-1 mb-1"></hr>
+                            <div className="flex flex-col gap-2">
+                                <p>{`Username: ${ticket.user.name}`}</p>
+                                <p>{`Timestamp: ${new Intl.DateTimeFormat("en-FI", {
                                         dateStyle: "long",
                                         timeStyle: "short",
                                         timeZone: "Europe/Helsinki",
-                                    }).format(ticket.createdAt)}
+                                    }).format(ticket.createdAt)}`}
                                 </p>
-                                <p>{ticketCategory(ticket)}</p>
+                                <p>{`Category: ${ticketCategory(ticket)}`}</p>
                             </div>
                         </CardContent>
-                    <CardDescription className="ml-4">
-                        <p>{ticket.description}</p>
-                    </CardDescription>
-                    <div className="ml-5 mr-5">
-                        <Link href={`/tickets/${ticket.id}`}>
-                            <Button variant="outline" className="w-full cursor-pointer">Show More</Button>
-                        </Link>
-                    </div>
+                    </Link>
                 </Card>
             ))}
         </div>

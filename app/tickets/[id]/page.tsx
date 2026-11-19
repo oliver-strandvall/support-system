@@ -84,6 +84,7 @@ export default async function TicketPage({ params }: TicketPageProps) {
       .where(eq(tickets.id, ticketId));
 
     revalidatePath(`/tickets/${ticketId}`);
+    revalidatePath("/tickets");
   }
 
   async function postComment(formData: FormData): Promise<void> {

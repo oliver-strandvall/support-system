@@ -104,7 +104,7 @@ export default async function TicketPage({ params }: TicketPageProps) {
 
   return(
     <div className="flex flex-col flex-1 items-center mb-5">
-      <div className="flex justify-between flex-row w-full max-w-sm items-center mt-5">
+      <div className="flex justify-between flex-row w-full max-w-sm items-center mt-5 h-full">
       <Link href="/tickets">
         <Button variant="outline" className="w-full cursor-pointer max-w-25">Back</Button>
       </Link>
@@ -161,7 +161,6 @@ export default async function TicketPage({ params }: TicketPageProps) {
             <Label className="font-bold">Ticket Status:</Label>
             <form action={updateTicketStatus}>
               <div className="flex justify-between mt-4 gap-5">
-                {/* <TicketStatusSelect status={ticket.status} /> */}
                 <TicketStatusSelect
                   key={ticket.status}
                   status={ticket.status}

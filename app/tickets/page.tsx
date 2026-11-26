@@ -94,6 +94,9 @@ export default async function TicketsPage() {
     return(
         <div className="flex flex-col flex-1 items-center justify-center mb-5">
             <div className="flex justify-between flex-row w-full max-w-sm items-center mt-5">
+                <Link href="/">
+                    <Button variant="outline" className="w-full cursor-pointer">Home</Button>
+                </Link>
                 <h1>Tickets:</h1>
                 <TicketForm
                     action={newTicket}

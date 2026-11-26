@@ -1,6 +1,7 @@
 import { db } from "@/db";
 import { users } from "@/db/schema";
 import { Button } from "@/components/ui/button"
+import Link from "next/link";
 import {
   Card,
   CardContent,
@@ -12,62 +13,21 @@ import {
 
 export default async function Home() {
 
-  const allUsers = await db.select().from(users);
-
   return (
-    <div className="flex flex-col flex-1 items-center justify-center">
-        <Card className="mx-auto w-full max-w-sm mt-5">
-          <CardHeader>
-            <h1>IT Support System</h1>
-          </CardHeader>
-          <CardDescription className="ml-4">
-            <p>We Help With IT Related Issues</p>
-          </CardDescription>
-        </Card>
-        <Card className="mx-auto w-full max-w-sm mt-5">
-          <CardHeader>
-            <CardTitle>Terms of Service</CardTitle>
-            <CardDescription>
-              Review the terms before accepting the agreement.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="-mb-(--card-spacing)">
-            <div className="-mx-(--card-spacing) max-h-48 space-y-4 overflow-y-scroll border-t bg-muted/50 px-(--card-spacing) py-4 text-sm leading-relaxed">
-              <p>
-                These terms govern your use of the workspace, including access to
-                shared documents, project files, and collaboration tools.
-              </p>
-              <p>
-                You are responsible for the content you upload and for ensuring that
-                your team has the appropriate permissions to view or edit it.
-              </p>
-              <p>
-                We may update features or limits as the service evolves. When those
-                changes materially affect your workflow, we will notify your
-                workspace administrators.
-              </p>
-              <p>
-                By continuing, you agree to keep your account credentials secure and
-                to follow your organization&apos;s acceptable use policies.
-              </p>
-            </div>
-          </CardContent>
-          <CardFooter className="justify-end gap-2">
-            <Button variant="outline">Decline</Button>
-            <Button>Accept</Button>
-          </CardFooter>
-        </Card>
-        <h1 className="mt-5">All Users:</h1>
-        {allUsers.map((user) => (
-          <Card key={user.id} className="mx-auto w-full max-w-sm mt-5">
-            <CardHeader>
-              <p>{user.name}</p>
-            </CardHeader>
-            <CardDescription className="ml-4">
-              <p>{user.email}</p>
-            </CardDescription>
-          </Card>
-        ))}
+    <div className="flex flex-col flex-1 items-center mb-5">
+      <Card className="mx-auto w-full max-w-sm mt-5">
+        <CardHeader>
+          <h1>IT Support System</h1>
+        </CardHeader>
+        <CardDescription className="ml-4 mr-4">
+          <p>The ultimate IT support system designed to Help With all types of IT related issues or questions</p>
+        </CardDescription>
+        <CardContent>
+          <Link href="/tickets">
+            <Button className="w-full mt-5 cursor-pointer">Show tickets</Button>
+          </Link>
+        </CardContent>
+      </Card>
     </div>
   );
 }

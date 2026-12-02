@@ -18,15 +18,15 @@ Getting started:
 
 Before starting please note that a compatible version of Node.js and docker desktop is required
 
-1. Clone the project from github: https://github.com/oliver-strandvall/support-system
+1. Clone the project from github with: git clone https://github.com/oliver-strandvall/support-system
 
 2. Run npm install in the projects root folder
 
 3. Create a .env file in the project root folder (see .env.example)
 
-4. Start postgrSQL with: docker compose up -d
-
-5. Create the tables from the drizzle schema with: npx drizzle-kit push
+4. Create the tables from the drizzle schema with: npx drizzle-kit push and then npx drizzle-kit migrate
 Note: To check that the tables actually got created you can try running: npx drizzle-kit studio
+
+5. Start postgrSQL with: docker compose up -d
 
 6. Then do: npm run build followed by: npm run start and the app should be upp and working
